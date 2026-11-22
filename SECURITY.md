@@ -17,7 +17,7 @@ check whether the problem is still there.
 **Please do not open a public issue, discussion or pull request for a security problem.**
 Report it privately instead:
 
-👉 **[Report a vulnerability](https://github.com/Giuseppe-sciarra/CataSync/security/advisories/new)**
+👉 **[Report a vulnerability](https://github.com/tastieredigitali/CataSync/security/advisories/new)**
 (GitHub private vulnerability reporting — only the maintainer can see it)
 
 A useful report contains the version (`VERSION.txt`, also shown at the bottom of every page),
@@ -59,7 +59,7 @@ database. Design notes and the security review are in [docs/SICUREZZA.md](docs/S
 
 **Non aprire issue, discussioni o pull request pubbliche per un problema di sicurezza.**
 Segnalalo in privato:
-👉 **[Segnala una vulnerabilità](https://github.com/Giuseppe-sciarra/CataSync/security/advisories/new)**
+👉 **[Segnala una vulnerabilità](https://github.com/tastieredigitali/CataSync/security/advisories/new)**
 (segnalazione privata di GitHub: la vede solo il manutentore).
 
 Riceve correzioni solo l'ultima versione (oggi la 2.0.x). In una segnalazione utile ci sono la

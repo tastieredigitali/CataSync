@@ -2,7 +2,7 @@
 # direttamente dal repository, sul nodo Docker.
 #
 # Portainer → Stacks → Add stack → Repository
-#   Repository URL:  https://github.com/Giuseppe-sciarra/CataSync
+#   Repository URL:  https://github.com/tastieredigitali/CataSync
 #   Reference:       refs/heads/main
 #   Compose path:    docker-compose.portainer-git.yml
 #   Environment variables: SECRET_KEY, FERNET_KEY, ADMIN_EMAIL, ADMIN_PASSWORD…
@@ -33,7 +33,7 @@ services:
       SEARCH_PAUSE: ${SEARCH_PAUSE:-4}
       SEARCH_MAX_DEFERRALS: ${SEARCH_MAX_DEFERRALS:-4}
       SITE_TIMEOUT: ${SITE_TIMEOUT:-60}
-      SOURCE_URL: ${SOURCE_URL:-https://github.com/Giuseppe-sciarra/CataSync}
+      SOURCE_URL: ${SOURCE_URL:-https://github.com/tastieredigitali/CataSync}
       # Posta per i codici della verifica in due passaggi.
       SMTP_HOST: ${SMTP_HOST:-}
       SMTP_PORT: ${SMTP_PORT:-587}

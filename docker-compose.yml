@@ -61,7 +61,7 @@ services:
       SEARCH_MAX_DEFERRALS: ${SEARCH_MAX_DEFERRALS:-4}
       SITE_TIMEOUT: ${SITE_TIMEOUT:-60}
       WC_MAX_SCAN_PAGES: ${WC_MAX_SCAN_PAGES:-30}
-      SOURCE_URL: ${SOURCE_URL:-https://github.com/Giuseppe-sciarra/CataSync}
+      SOURCE_URL: ${SOURCE_URL:-https://github.com/tastieredigitali/CataSync}
       # Posta per i codici della verifica in due passaggi.
       SMTP_HOST: ${SMTP_HOST:-}
       SMTP_PORT: ${SMTP_PORT:-587}

@@ -23,7 +23,7 @@ UPCITEMDB = "https://api.upcitemdb.com/prod/trial/lookup"
 OPEN_FACTS = ("world.openfoodfacts.org", "world.openbeautyfacts.org",
               "world.openpetfoodfacts.org", "world.openproductsfacts.org")
 TIMEOUT = 15.0
-INTESTAZIONI = {"Accept": "application/json", "User-Agent": "CataSync (https://github.com/Giuseppe-sciarra/CataSync)"}
+INTESTAZIONI = {"Accept": "application/json", "User-Agent": "CataSync (https://github.com/tastieredigitali/CataSync)"}
 
 # UPCitemdb trial: anche 6 richieste al minuto. Una ogni 10 s le rispetta.
 PAUSA = 10.0

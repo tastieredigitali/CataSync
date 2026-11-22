@@ -95,9 +95,9 @@ class Changelog(unittest.TestCase):
         self.assertEqual(rilascio.pulisci_oggetto("Esportazione CSV [minor]"), "Esportazione CSV")
 
     def test_piede_delle_note(self):
-        piede = rilascio.piede("Giuseppe-sciarra/CataSync", "2.0.1", "2.0.0")
+        piede = rilascio.piede("tastieredigitali/CataSync", "2.0.1", "2.0.0")
         self.assertIn("compare/2.0.0...2.0.1", piede)
-        self.assertIn("commits/2.0.0", rilascio.piede("Giuseppe-sciarra/CataSync", "2.0.0", None))
+        self.assertIn("commits/2.0.0", rilascio.piede("tastieredigitali/CataSync", "2.0.0", None))
 
 
 class Versione(unittest.TestCase):

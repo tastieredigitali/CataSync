@@ -80,7 +80,7 @@ def _versione() -> str:
 APP_VERSION = _versione()
 # Dove sta il codice del programma. AGPL-3.0: chi modifica il portale e lo offre
 # in rete ad altri deve indicare qui il PROPRIO sorgente.
-SOURCE_URL = os.getenv("SOURCE_URL", "https://github.com/Giuseppe-sciarra/CataSync").strip()
+SOURCE_URL = os.getenv("SOURCE_URL", "https://github.com/tastieredigitali/CataSync").strip()
 
 # Indirizzo pubblico del portale, es. https://catalogo.example.com
 # Serve al controllo di provenienza sulle richieste che scrivono.

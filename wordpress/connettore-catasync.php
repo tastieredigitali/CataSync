@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       Connettore CataSync
- * Plugin URI:        https://github.com/Giuseppe-sciarra/CataSync
+ * Plugin URI:        https://github.com/tastieredigitali/CataSync
  * Description:       Il plugin di CataSync per il negozio: categorie nel menu del sito, svuotamento della cache FastCGI di Nginx quando CataSync cambia qualcosa e, con Nginx Helper, anche quando un prodotto si salva dal sito.
  * Version:           2.0.1
  * Requires at least: 6.0

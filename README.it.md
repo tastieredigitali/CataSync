@@ -163,7 +163,7 @@ browser restano sulla rete interna di Docker.
 ## Installazione
 
 ```bash
-git clone https://github.com/Giuseppe-sciarra/CataSync.git
+git clone https://github.com/tastieredigitali/CataSync.git
 cd CataSync
 
 # 1. Configurazione
@@ -422,7 +422,7 @@ bash aggiorna-tutto.sh
 ```
 
 Ogni modifica di `main` che passa i controlli esce come
-[release](https://github.com/Giuseppe-sciarra/CataSync/releases). La versione sta in
+[release](https://github.com/tastieredigitali/CataSync/releases). La versione sta in
 `VERSION.txt` e in fondo a ogni pagina: un numero nuovo in `VERSION.txt` si usa così com'è,
 altrimenti sale di uno l'ultima cifra; `[minor]` o `[major]` nel titolo del commit fanno
 salire la cifra di mezzo o la prima.

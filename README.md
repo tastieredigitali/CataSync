@@ -159,7 +159,7 @@ the browser stay on the internal Docker network.
 ## Installation
 
 ```bash
-git clone https://github.com/Giuseppe-sciarra/CataSync.git
+git clone https://github.com/tastieredigitali/CataSync.git
 cd CataSync
 
 # 1. Configuration
@@ -418,7 +418,7 @@ bash aggiorna-tutto.sh
 ```
 
 Every change to `main` that passes the checks is published as a
-[release](https://github.com/Giuseppe-sciarra/CataSync/releases). The version is in
+[release](https://github.com/tastieredigitali/CataSync/releases). The version is in
 `VERSION.txt` and at the bottom of every page: a new number in `VERSION.txt` is used as it is,
 otherwise the last digit goes up by one; `[minor]` or `[major]` in the title of a commit raise
 the middle or the first digit.

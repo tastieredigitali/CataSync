@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.11.3 — 2026-11-22
+
+### Changed
+- **La repo è passata all'organizzazione tastieredigitali**: link al codice sorgente (config, docker-compose,
+  `.env.example`), intestazione del Connettore CataSync, README e SECURITY puntano a
+  `github.com/tastieredigitali/CataSync`.
+
 ## 2.11.2 — 2026-11-20
 
 ### Changed
