@@ -162,6 +162,7 @@ def dati_del_cliente(db: Session, site_id: int, gtins: list[str]) -> dict[str, d
         voce = dati.setdefault(r.gtin, {})
         if r.regular_price:
             voce["regular_price"], voce["sale_price"] = r.regular_price, r.sale_price or ""
+            voce["installer_price"] = r.installer_price or ""
         if r.wc_category_id:
             voce["wc_category_id"] = r.wc_category_id
     return dati

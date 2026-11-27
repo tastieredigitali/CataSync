@@ -247,6 +247,7 @@ async def _pubblica(db: Session, item: JobItem, job: Job, site: Site) -> None:
     normalized = json.loads(item.normalized or "{}")
     normalized["regular_price"] = item.regular_price
     normalized["sale_price"] = item.sale_price
+    normalized["installer_price"] = item.installer_price
     normalized["source"] = item.source
     # Le foto prese dal web passano dal portale: WooCommerce le scarica come un robot e molti
     # siti dei produttori a un robot le negano. Il portale le prende come un browser, dalla
@@ -276,6 +277,7 @@ async def _pubblica(db: Session, item: JobItem, job: Job, site: Site) -> None:
         "site_attributes": await _site_attributes(site),
         "specs_meta": site.specs_meta,
         "specs_limit": site.specs_limit,
+        "prezzo_installatore": site.prezzo_installatore,
         # Le etichette che il sito usa come filtri (TD Product Specs): si scrivono sempre.
         "filtri_specifiche": await wc_rest.etichette_filtro(site) if site.specs_meta else [],
         "now": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S"),

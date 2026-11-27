@@ -20,6 +20,7 @@ from ..store import audit
 from .client import _catalog_key, _clean_price, _scrittura_sul_sito, _visible_site
 
 router = APIRouter(prefix="/api/sites", tags=["magazzino"])
+SOLO_VARIANTI = "È un prodotto con varianti: i prezzi stanno sulle varianti e si cambiano dal sito."
 
 PER_PAGINA = (15, 20, 30, 50, 100)
 STATI_RIPRISTINABILI = ("publish", "draft", "pending", "private")
@@ -46,6 +47,7 @@ def _riga(p: dict, giorni_cestino: int) -> dict:
         "prezzo": p.get("price") or "",
         "prezzo_pieno": p.get("regular_price") or "",
         "scontato": p.get("sale_price") or "",
+        "installatore": wc_rest.prezzo_installatore(p),
         "stato": p.get("status") or "",
         "disponibilita": p.get("stock_status") or "",
         "quantita": stock,
@@ -121,6 +123,17 @@ class ModificaProdotto(BaseModel):
     categorie: list[int] | None = Field(default=None, max_length=20)
     prezzo: str | None = Field(default=None, max_length=24)
     scontato: str | None = Field(default=None, max_length=24)
+    installatore: str | None = Field(default=None, max_length=24)
+
+
+def _prezzo_installatore(site: Site, valore: str | None) -> str | None:
+    """None = non toccare (anche quando il negozio non ha il prezzo installatore acceso)."""
+    if valore is None or not site.prezzo_installatore:
+        return None
+    pulito = _clean_price(valore)
+    if valore.strip() and not pulito:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Prezzo installatore non valido: scrivi un numero, per esempio 89,90.")
+    return pulito
 
 
 async def _prodotto(site: Site, product_id: int) -> dict:
@@ -182,8 +195,7 @@ async def modifica_prodotto(
         corpo["categories"] = [{"id": i} for i in ids]
     if data.prezzo is not None or data.scontato is not None:
         if (prodotto.get("type") or "simple") == "variable":
-            raise HTTPException(status.HTTP_400_BAD_REQUEST,
-                                "È un prodotto con varianti: i prezzi stanno sulle varianti e si cambiano dal sito.")
+            raise HTTPException(status.HTTP_400_BAD_REQUEST, SOLO_VARIANTI)
         prezzo = _clean_price(data.prezzo) if data.prezzo is not None else (prodotto.get("regular_price") or "")
         scontato = _clean_price(data.scontato) if data.scontato is not None else (prodotto.get("sale_price") or "")
         if data.prezzo and not prezzo:
@@ -197,6 +209,11 @@ async def modifica_prodotto(
             corpo["regular_price"] = prezzo
         if data.scontato is not None:
             corpo["sale_price"] = scontato
+    installatore = _prezzo_installatore(site, data.installatore)
+    if installatore is not None:
+        if (prodotto.get("type") or "simple") == "variable":
+            raise HTTPException(status.HTTP_400_BAD_REQUEST, SOLO_VARIANTI)
+        corpo["meta_data"] = [{"key": wc_rest.META_INSTALLATORE, "value": installatore}]
     if not corpo:
         return {"ok": True, "prodotto": _riga(prodotto, site.giorni_cestino or 30), "cambiato": False}
     try:
@@ -214,6 +231,8 @@ async def modifica_prodotto(
             r.regular_price = corpo["regular_price"]
         if "sale_price" in corpo:
             r.sale_price = corpo["sale_price"]
+        if installatore is not None:
+            r.installer_price = installatore
     db.commit()
     nome = aggiornato.get("name") or wc_rest.html.unescape(prodotto.get("name") or "")
     audit(db, user.email, "magazzino_modifica", f"{site.name} · {nome} (#{product_id}) · {', '.join(sorted(corpo))}")
@@ -266,6 +285,7 @@ def _scheda(p: dict, specs_meta: bool = False) -> dict:
         "categorie": [c.get("id") for c in (p.get("categories") or []) if c.get("id")],
         "prezzo": p.get("regular_price") or "",
         "scontato": p.get("sale_price") or "",
+        "installatore": wc_rest.prezzo_installatore(p),
         "gestisci_scorte": bool(p.get("manage_stock")),
         "quantita": p.get("stock_quantity"),
         "disponibilita": p.get("stock_status") or "instock",
@@ -309,6 +329,7 @@ class SchedaIn(BaseModel):
     categorie: list[int] | None = Field(default=None, max_length=20)
     prezzo: str | None = Field(default=None, max_length=24)
     scontato: str | None = Field(default=None, max_length=24)
+    installatore: str | None = Field(default=None, max_length=24)
     gestisci_scorte: bool | None = None
     quantita: int | None = Field(default=None, ge=0, le=10_000_000)
     disponibilita: str | None = None
@@ -372,8 +393,7 @@ async def salva_scheda(
         corpo["categories"] = [{"id": i} for i in ids]
     if data.prezzo is not None or data.scontato is not None:
         if variabile:
-            raise HTTPException(status.HTTP_400_BAD_REQUEST,
-                                "È un prodotto con varianti: i prezzi stanno sulle varianti e si cambiano dal sito.")
+            raise HTTPException(status.HTTP_400_BAD_REQUEST, SOLO_VARIANTI)
         prezzo = _clean_price(data.prezzo) if data.prezzo is not None else (prodotto.get("regular_price") or "")
         scontato = _clean_price(data.scontato) if data.scontato is not None else (prodotto.get("sale_price") or "")
         if data.prezzo and not prezzo:
@@ -430,6 +450,11 @@ async def salva_scheda(
             corpo["attributes"] = [dict(a, position=n) for n, a in enumerate(fisse + nuove)]
         if site.specs_meta:
             corpo["meta_data"] = [{"key": wc_rest.TD_SPECS_META_KEY, "value": righe_meta[:wc_rest.TD_SPECS_MAX]}]
+    installatore = _prezzo_installatore(site, data.installatore)
+    if installatore is not None:
+        if variabile:
+            raise HTTPException(status.HTTP_400_BAD_REQUEST, SOLO_VARIANTI)
+        corpo.setdefault("meta_data", []).append({"key": wc_rest.META_INSTALLATORE, "value": installatore})
 
     if data.marca is not None:
         marca = testo_puro(data.marca)
@@ -476,6 +501,8 @@ async def salva_scheda(
             r.regular_price = corpo["regular_price"]
         if "sale_price" in corpo:
             r.sale_price = corpo["sale_price"]
+        if installatore is not None:
+            r.installer_price = installatore
         r.normalized = json.dumps(scheda, ensure_ascii=False)
         r.edited = True
     db.commit()

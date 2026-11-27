@@ -623,6 +623,7 @@ button.x:hover { background: var(--surface-2); border-color: var(--line); color:
 /* Prezzi su UNA riga: pieno e scontato affiancati, stessa altezza, leggibili. */
 .price-stack { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .price-stack input.sale { font-size: 13px; opacity: .9; }
+.price-stack input.inst { grid-column: 1 / -1; font-size: 13px; opacity: .9; }
 
 .thumb {
   width: 44px; height: 44px; object-fit: contain; border-radius: 8px;

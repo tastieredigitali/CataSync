@@ -88,7 +88,8 @@ inglese, francese e tedesco.
 - I **prodotti già sul sito**, per categoria (clic su una categoria: i suoi prodotti e quelli
   delle sottocategorie), con la ricerca per nome, SKU o EAN e pagine da 15, 20, 30, 50 o 100.
 - **Modifica** apre la **scheda intera** del prodotto com'è sul sito: nome, stato (pubblicato,
-  bozza, in revisione, privato), marca, SKU ed EAN (controllato), prezzo, prezzo scontato, scorte,
+  bozza, in revisione, privato), marca, SKU ed EAN (controllato), prezzo, prezzo scontato (e prezzo
+  installatore, se il negozio lo usa), scorte,
   categorie, foto, descrizione breve, descrizione e specifiche. *Salva sul sito* la scrive subito.
 - **Foto**: le riordini (la prima è la principale), le togli, le aggiungi con l'indirizzo o le
   **carichi dal computer** (JPG, PNG, WebP fino a 8 MB; serve `PUBLIC_URL`, perché il sito scarica

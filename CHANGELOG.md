@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.12.0 — 2026-11-27
+
+### Added
+- **Prezzo installatore, sito per sito**: in *Siti → Modifica* si accende «Usa il prezzo
+  installatore» per i negozi col plugin TD Prezzo Installatore. Acceso, accanto a prezzo e scontato
+  si scrive il prezzo installatore nelle righe di Prodotti, in Modifica / Compila a mano, nella
+  revisione delle schede, nei Prezzi in blocco (quarta colonna, col trattino al posto dello scontato
+  che manca) e nel Magazzino (modifica veloce e scheda intera). Va sul sito nel meta
+  `prezzo_installatore` insieme agli altri prezzi; vuoto lo toglie, con i prezzi su «Mai» non parte,
+  il giro notturno lo riprende come gli altri prezzi. Spento, non compare e non parte niente.
+
 ## 2.11.3 — 2026-11-22
 
 ### Changed

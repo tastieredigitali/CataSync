@@ -47,6 +47,8 @@ TD_SPECS_META_KEY = "_td_product_specs"
 TD_SPECS_MAX = 60
 # Dalla 1.1 il plugin dice quali etichette il sito usa come filtri (Prodotti → Filtri specifiche).
 PLUGIN_SPECS = "/wp-json/wc-td-specs/v1"
+# Il campo del plugin TD Prezzo Installatore: vuoto o assente = il prodotto ha solo il prezzo normale.
+META_INSTALLATORE = "prezzo_installatore"
 FILTRI_TTL = 300   # si rileggono ogni cinque minuti, non a ogni prodotto
 _cache_filtri: dict[int, tuple[float, list[str]]] = {}
 
@@ -521,6 +523,13 @@ def taglia_specifiche(rows: list, limite: int, filtri: list | None = None) -> li
     return del_filtro + (principali + resto)[:limite]
 
 
+def prezzo_installatore(prodotto: dict | None) -> str:
+    for m in (prodotto or {}).get("meta_data") or []:
+        if isinstance(m, dict) and m.get("key") == META_INSTALLATORE:
+            return str(m.get("value") or "")
+    return ""
+
+
 def specifiche_plugin(prodotto: dict | None) -> list[dict]:
     """Le righe di TD Product Specs già sul prodotto (scritte a mano, da un import o dal portale)."""
     for m in (prodotto or {}).get("meta_data") or []:
@@ -701,7 +710,8 @@ async def push_product(site, product: dict, options: dict) -> dict:
     # Prezzi: li scrive il cliente nel portale, mai le fonti dati.
     regular = str(product.get("regular_price") or "").strip()
     sale = str(product.get("sale_price") or "").strip()
-    if regular and _may_write(policy, "prices", is_new, current("regular_price")):
+    prezzi_scritti = bool(regular and _may_write(policy, "prices", is_new, current("regular_price")))
+    if prezzi_scritti:
         payload["regular_price"] = regular
         if sale:
             try:
@@ -782,6 +792,9 @@ async def push_product(site, product: dict, options: dict) -> dict:
         meta.append({"key": "_tdic_source_id", "value": str(product["source_ref"])})
     if product.get("source"):
         meta.append({"key": "_tdic_source", "value": str(product["source"])})
+    # Viaggia con gli altri prezzi: vuoto toglie quello di prima, come per lo scontato.
+    if prezzi_scritti and options.get("prezzo_installatore"):
+        meta.append({"key": META_INSTALLATORE, "value": str(product.get("installer_price") or "").strip()})
     payload["meta_data"] = meta
 
     if is_new:
@@ -904,6 +917,8 @@ async def get_product(site, product_id: int, *, grezzo: bool = False) -> dict:
 # Solo i campi che servono all'elenco: le schede intere pesano molto.
 CAMPI_MAGAZZINO = ("id,name,slug,sku,global_unique_id,categories,price,regular_price,sale_price,status,"
                    "stock_status,stock_quantity,manage_stock,images,permalink,type,date_modified")
+# Il prezzo installatore è un meta: meta_data pesa di più, quindi solo dove serve.
+CAMPI_MAGAZZINO_INSTALLATORE = CAMPI_MAGAZZINO + ",meta_data"
 
 
 async def prodotti_magazzino(site, *, categoria: int = 0, testo: str = "", pagina: int = 1,
@@ -911,7 +926,8 @@ async def prodotti_magazzino(site, *, categoria: int = 0, testo: str = "", pagin
     """Una pagina dei prodotti del sito (o del suo cestino), con il totale e le pagine.
     La ricerca guarda nome, SKU ed EAN; la categoria comprende le sue sottocategorie."""
     params: dict = {
-        "per_page": per_pagina, "page": pagina, "_fields": CAMPI_MAGAZZINO,
+        "per_page": per_pagina, "page": pagina,
+        "_fields": CAMPI_MAGAZZINO_INSTALLATORE if getattr(site, "prezzo_installatore", False) else CAMPI_MAGAZZINO,
         "status": "trash" if cestino else "any",
         "orderby": "modified" if cestino else "title", "order": "desc" if cestino else "asc",
     }

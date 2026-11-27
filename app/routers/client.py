@@ -83,6 +83,7 @@ def my_sites(db: Session = Depends(get_db), user: User = Depends(require_user)):
             "last_resync_msg": s.last_resync_msg,
             # Lingua delle schede fissata per questo negozio ('' = quella scelta al caricamento).
             "content_lang": s.content_lang or "",
+            "prezzo_installatore": bool(s.prezzo_installatore),
         }
         for s in db.scalars(stmt.order_by(Site.name)).all()
     ]
@@ -311,6 +312,7 @@ def job_items(
             "error": r.error,
             "regular_price": r.regular_price,
             "sale_price": r.sale_price,
+            "installer_price": r.installer_price,
             "source": r.source,
             "category_id": r.wc_category_id,
             "issues": json.loads(r.issues or "[]"),
@@ -336,6 +338,7 @@ def item_preview(item_id: int, db: Session = Depends(get_db), user: User = Depen
     product = json.loads(item.normalized or "{}")
     product["regular_price"] = item.regular_price
     product["sale_price"] = item.sale_price
+    product["installer_price"] = item.installer_price
     # Si mostrano solo le caratteristiche che finiranno davvero sul sito: vederne
     # novanta per poi scriverne sei confonde e basta.
     tutte = product.get("attributes") or []
@@ -358,6 +361,8 @@ def item_preview(item_id: int, db: Session = Depends(get_db), user: User = Depen
         ),
         "product": product,
         "carica_foto": foto.attivo(),
+        # La scheda può essere di un negozio diverso da quello scelto in alto (dallo Storico).
+        "prezzo_installatore": bool(site.prezzo_installatore),
     }
 
 
@@ -682,11 +687,12 @@ class ItemIn(BaseModel):
     attributes: list[dict] = []
     regular_price: str = ""
     sale_price: str = ""
+    installer_price: str = ""
     category_id: int | None = None
 
 
 class PricesIn(BaseModel):
-    # Testo incollato: una riga per prodotto, "EAN prezzo [prezzo_scontato]".
+    # Testo incollato: una riga per prodotto, "EAN prezzo [prezzo_scontato] [prezzo_installatore]".
     text: str = ""
 
 
@@ -760,6 +766,7 @@ def edit_item(
 
     item.regular_price = _clean_price(data.regular_price)
     item.sale_price = _clean_price(data.sale_price)
+    item.installer_price = _clean_price(data.installer_price)
     item.wc_category_id = data.category_id or None
     scheda_sicura(product)   # chi compila a mano non deve poter iniettare HTML attivo
     item.normalized = json.dumps(product, ensure_ascii=False)
@@ -786,8 +793,9 @@ def edit_item(
 def bulk_prices(
     job_id: int, data: PricesIn, db: Session = Depends(get_db), user: User = Depends(require_user)
 ):
-    """Prezzi in blocco. Una riga per prodotto: EAN, prezzo, prezzo scontato.
-    Separatori accettati: spazi, virgole, punto e virgola, tabulazioni."""
+    """Prezzi in blocco. Una riga per prodotto: EAN, prezzo, prezzo scontato e, se il negozio ha
+    il prezzo installatore, prezzo installatore. Separatori accettati: spazi, punto e virgola,
+    tabulazioni. Un trattino al posto di un prezzo lo lascia vuoto."""
     job = _visible_job(db, job_id, user)
     site = db.get(Site, job.site_id)
 
@@ -809,6 +817,8 @@ def bulk_prices(
         item.regular_price = _clean_price(parts[1])
         if len(parts) > 2:
             item.sale_price = _clean_price(parts[2])
+        if len(parts) > 3 and site.prezzo_installatore:
+            item.installer_price = _clean_price(parts[3])
         item.edited = True
         # Già pubblicata: col prezzo nuovo torna «pronta» e si ripubblica.
         if item.status == "pushed":
@@ -824,10 +834,12 @@ def prices_template(job_id: int, db: Session = Depends(get_db), user: User = Dep
     """Elenco pronto da copiare, incollare in un foglio e riportare indietro coi prezzi."""
     job = _visible_job(db, job_id, user)
     rows = db.scalars(select(JobItem).where(JobItem.job_id == job.id).order_by(JobItem.id)).all()
-    lines = [
-        f"{r.gtin} {r.regular_price or ''} {r.sale_price or ''}".rstrip()
-        for r in rows
-    ]
+    if db.get(Site, job.site_id).prezzo_installatore:
+        # Quarta colonna: il trattino tiene il posto dello scontato che manca.
+        lines = [f"{r.gtin} {r.regular_price or '-'} {r.sale_price or '-'} {r.installer_price or ''}".rstrip()
+                 for r in rows]
+    else:
+        lines = [f"{r.gtin} {r.regular_price or ''} {r.sale_price or ''}".rstrip() for r in rows]
     return {"text": "\n".join(lines)}
 
 
@@ -1205,6 +1217,7 @@ def _riga_catalogo(r: JobItem, site: Site, wc_id: int | None) -> dict:
         "image": immagini[0] if immagini else "",
         "regular_price": r.regular_price or "",
         "sale_price": r.sale_price or "",
+        "installer_price": r.installer_price or "",
         "category_id": r.wc_category_id,
         "stato": stato,
         "stato_raw": r.status,
@@ -1414,6 +1427,7 @@ class BulkIn(BaseModel):
     category_id: int | None = None     # None = non toccare
     regular_price: str | None = None   # None = non toccare, "" = svuota
     sale_price: str | None = None
+    installer_price: str | None = None
 
 
 @router.post("/sites/{site_id}/catalogo/bulk")
@@ -1436,6 +1450,8 @@ def catalogo_bulk(site_id: int, data: BulkIn, db: Session = Depends(get_db), use
             item.regular_price = _clean_price(data.regular_price)
         if data.sale_price is not None:
             item.sale_price = _clean_price(data.sale_price)
+        if data.installer_price is not None:
+            item.installer_price = _clean_price(data.installer_price)
         item.edited = True
         # Una riga già pubblicata che viene ritoccata torna «pronta»: si ripubblica.
         if item.status == "pushed":

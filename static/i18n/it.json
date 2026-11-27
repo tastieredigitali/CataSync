@@ -2308,5 +2308,16 @@
   "Svuoto…": "Svuoto…",
   "Cache svuotata: {0} pagine del sito cancellate.": "Cache svuotata: {0} pagine del sito cancellate.",
   "Il sito ha rifiutato la richiesta al mu-plugin che svuota la cache (HTTP 403): la chiave REST dev'essere di un amministratore o di un gestore del negozio, e nessun firewall o plugin di sicurezza deve bloccare /wp-json/wc-catasync-cache/.": "Il sito ha rifiutato la richiesta al mu-plugin che svuota la cache (HTTP 403): la chiave REST dev'essere di un amministratore o di un gestore del negozio, e nessun firewall o plugin di sicurezza deve bloccare /wp-json/wc-catasync-cache/.",
-  "Il percorso della cache dev'essere assoluto, per esempio /www/server/fastcgi_cache.": "Il percorso della cache dev'essere assoluto, per esempio /www/server/fastcgi_cache."
+  "Il percorso della cache dev'essere assoluto, per esempio /www/server/fastcgi_cache.": "Il percorso della cache dev'essere assoluto, per esempio /www/server/fastcgi_cache.",
+  "Installatore —": "Installatore —",
+  "Prezzo installatore": "Prezzo installatore",
+  ". Scontato e installatore sono facoltativi; se manca lo scontato ma c'è l'installatore, al suo posto metti un trattino:": ". Scontato e installatore sono facoltativi; se manca lo scontato ma c'è l'installatore, al suo posto metti un trattino:",
+  ". Vanno bene spazi, punto e virgola o colonne incollate da Excel.": ". Vanno bene spazi, punto e virgola o colonne incollate da Excel.",
+  "Installatore": "Installatore",
+  "Usa il prezzo installatore": "Usa il prezzo installatore",
+  "Acceso, accanto a prezzo e scontato compare il prezzo installatore (nel catalogo, nelle schede, nei prezzi in blocco e nel Magazzino) e va sul sito nel campo del plugin": "Acceso, accanto a prezzo e scontato compare il prezzo installatore (nel catalogo, nelle schede, nei prezzi in blocco e nel Magazzino) e va sul sito nel campo del plugin",
+  ": lo vedono e lo pagano gli utenti col ruolo Installatore. Vuoto, il prodotto ha solo il prezzo normale. Serve il plugin attivo sul sito.": ": lo vedono e lo pagano gli utenti col ruolo Installatore. Vuoto, il prodotto ha solo il prezzo normale. Serve il plugin attivo sul sito.",
+  "{0} € installatore": "{0} € installatore",
+  "Installatore: {0}": "Installatore: {0}",
+  "Prezzo installatore non valido: scrivi un numero, per esempio 89,90.": "Prezzo installatore non valido: scrivi un numero, per esempio 89,90."
 }

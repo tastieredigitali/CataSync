@@ -85,7 +85,8 @@ in English, Italian, French and German.
 - The **products already on the site**, by category (click a category, see its products and those
   of its subcategories), with a search by name, SKU or EAN and pages of 15, 20, 30, 50 or 100.
 - **Edit** opens the **whole product sheet** as it is on the site: name, status (published, draft,
-  pending, private), brand, SKU and EAN (checked), price, sale price, stock, categories, photos,
+  pending, private), brand, SKU and EAN (checked), price, sale price (and installer price, if the shop
+  uses it), stock, categories, photos,
   short description, description and specifications. *Save to the site* writes it at once.
 - **Photos**: reorder them (the first is the main one), remove them, add them by address or
   **upload them from the computer** (JPG, PNG, WebP up to 8 MB; needs `PUBLIC_URL`, because the site

@@ -298,6 +298,23 @@ Con la lingua delle schede cambia tutta la ricerca:
 quello arriva su WooCommerce. Ogni riga ha **prezzo** e **prezzo scontato**: se lo scontato
 non è inferiore al pieno viene segnalato, perché WooCommerce lo ignorerebbe in silenzio.
 
+**Prezzo installatore (facoltativo, sito per sito).** Per i negozi col plugin *TD Prezzo
+Installatore* (gli utenti col ruolo Installatore vedono e pagano un prezzo loro), in
+*Siti → Modifica → Prezzo installatore* si spunta **Usa il prezzo installatore**. Da lì, solo per
+quel negozio, accanto a prezzo e scontato compare il **prezzo installatore**:
+
+- nelle righe di **Prodotti**, in *Modifica* / *Compila a mano* e nella revisione delle schede;
+- nei **Prezzi in blocco** come quarta colonna, `EAN prezzo prezzo_scontato prezzo_installatore`;
+  se manca lo scontato ma c'è l'installatore, al suo posto va un trattino
+  (`8001234567890 129,90 - 99,90`). Con tre colonne l'installatore resta com'era;
+- nel **Magazzino**, sia nella modifica veloce (clic sul prezzo) sia nella scheda intera.
+
+Sul sito va nel meta `prezzo_installatore` del prodotto, il campo del plugin, insieme agli altri
+prezzi: quando il portale scrive i prezzi scrive anche lui, e vuoto lo toglie (come lo scontato).
+Con i prezzi su «Mai» non parte nemmeno lui. Il giro notturno lo riprende dalle righe di prima
+come prezzo e scontato. Non vale per i prodotti con varianti: lì i prezzi stanno sulle varianti e
+si cambiano dal sito. Spento, i campi spariscono e il portale non manda niente.
+
 **Quando la ricerca non trova niente**, la riga resta *Non trovato* con una scheda vuota
 pronta da compilare (*Compila a mano*): nome, marca, descrizione, immagini, specifiche,
 prezzo. Appena è completa si pubblica come tutte le altre.
@@ -533,7 +550,8 @@ la modalità prevista da WooCommerce proprio per quel caso.
 **Cosa scrive**: nome, descrizione, SKU dal codice produttore, EAN nel campo nativo
 `global_unique_id`, prezzo e prezzo scontato, categorie, immagini, attributi, marca, più i
 meta di servizio `_tdic_gtin`, `_tdic_synced`, `_tdic_mpn`, `_tdic_source` (servono a
-riconoscere i prodotti già pubblicati).
+riconoscere i prodotti già pubblicati) e, se il sito ha il prezzo installatore acceso, il meta
+`prezzo_installatore` del plugin TD Prezzo Installatore.
 
 ## 13. Possibili sviluppi
 

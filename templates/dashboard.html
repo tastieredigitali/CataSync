@@ -377,6 +377,10 @@
                                      placeholder="Prezzo" @change="salvaRiga(r)" @keydown.enter="$event.target.blur()">
                               <input type="text" class="mono sale" x-model="r.sale_price" placeholder="Scontato —"
                                      @change="salvaRiga(r)" @keydown.enter="$event.target.blur()">
+                              <template x-if="conInstallatore">
+                                <input type="text" class="mono inst" x-model="r.installer_price" placeholder="Installatore —"
+                                       aria-label="Prezzo installatore" @change="salvaRiga(r)" @keydown.enter="$event.target.blur()">
+                              </template>
                             </div>
                           </template>
                         </td>
@@ -578,6 +582,11 @@
                         <div class="field"><label>Prezzo scontato</label>
                           <input type="text" class="mono big" x-model="edit.sale_price"
                                  placeholder="facoltativo" @keydown.enter="reviewSave()"></div>
+                        <template x-if="review.item.installatore">
+                          <div class="field"><label>Prezzo installatore</label>
+                            <input type="text" class="mono big" x-model="edit.installer_price"
+                                   placeholder="facoltativo" @keydown.enter="reviewSave()"></div>
+                        </template>
                       </div>
 
                       <template x-if="review.err">
@@ -630,9 +639,15 @@
 
             <template x-if="pricesOpen">
               <div style="padding:0 16px 16px">
-                <div class="notice n-warn" style="margin-bottom:10px">
+                <div class="notice n-warn" style="margin-bottom:10px" x-show="!sitoInstallatore(job.site_id)">
                   Una riga per prodotto: <code>EAN prezzo prezzo_scontato</code>. Il terzo valore è
                   facoltativo. Vanno bene spazi, virgole, punto e virgola o una colonna incollata da Excel.
+                </div>
+                <div class="notice n-warn" style="margin-bottom:10px" x-show="sitoInstallatore(job.site_id)">
+                  Una riga per prodotto: <code>EAN prezzo prezzo_scontato prezzo_installatore</code>. Scontato e
+                  installatore sono facoltativi; se manca lo scontato ma c'è l'installatore, al suo posto metti un
+                  trattino: <code>8001234567890 129,90 - 99,90</code>. Vanno bene spazi, punto e virgola o colonne
+                  incollate da Excel.
                 </div>
                 <textarea x-model="pricesText" rows="8" style="font-family:var(--mono)"></textarea>
                 <div class="row" style="margin-top:8px">
@@ -661,6 +676,7 @@
                     <td class="right num">
                       <div x-text="it.regular_price ? (it.regular_price + ' €') : '—'"></div>
                       <div class="hint" x-show="it.sale_price" x-text="it.sale_price + ' € scontato'"></div>
+                      <div class="hint" x-show="sitoInstallatore(job.site_id) && it.installer_price" x-text="tt('{0} € installatore', it.installer_price)"></div>
                     </td>
                     <td><span class="badge" :class="itemBadge(it.status)" x-text="itemLabel(it.status)"></span></td>
                     <td class="right">
@@ -897,6 +913,7 @@
                             <template x-if="!p.scontato">
                               <strong x-text="p.prezzo ? soldi(p.prezzo) : '—'"></strong>
                             </template>
+                            <div class="hint" x-show="conInstallatore && p.installatore" x-text="tt('Installatore: {0}', soldi(p.installatore))"></div>
                           </div>
                         </template>
                         <template x-if="magModifica.id === p.id">
@@ -907,6 +924,10 @@
                                        @keydown.enter.prevent="salvaModMag(p)" @keydown.escape.prevent="annullaModMag()">
                                 <input type="text" inputmode="decimal" class="sale" x-model="magModifica.scontato" placeholder="Scontato" aria-label="Prezzo scontato"
                                        @keydown.enter.prevent="salvaModMag(p)" @keydown.escape.prevent="annullaModMag()">
+                                <template x-if="conInstallatore">
+                                  <input type="text" inputmode="decimal" class="inst" x-model="magModifica.installatore" placeholder="Installatore" aria-label="Prezzo installatore"
+                                         @keydown.enter.prevent="salvaModMag(p)" @keydown.escape.prevent="annullaModMag()">
+                                </template>
                               </div>
                             </template>
                             <template x-if="p.tipo === 'variable'">
@@ -2383,6 +2404,10 @@
                 <input type="text" class="mono big" x-model="edit.regular_price" placeholder="129,90"></div>
               <div class="field" style="margin:0"><label>Prezzo scontato</label>
                 <input type="text" class="mono big" x-model="edit.sale_price" placeholder="facoltativo"></div>
+              <template x-if="modal.data.installatore">
+                <div class="field" style="margin:0"><label>Prezzo installatore</label>
+                  <input type="text" class="mono big" x-model="edit.installer_price" placeholder="facoltativo"></div>
+              </template>
               <p class="hint" style="grid-column:1/-1;margin:0">
                 I prezzi li decidi tu: nessuna fonte li fornisce. Lo scontato, se lo metti,
                 deve stare sotto il prezzo pieno o WooCommerce lo ignora.
@@ -2740,6 +2765,18 @@
               </p>
             </div>
 
+            <h3 style="margin:18px 0 8px">Prezzo installatore</h3>
+            <label style="display:flex;gap:8px;align-items:center;font-weight:500;margin:0 0 6px">
+              <input type="checkbox" x-model="modal.data.prezzo_installatore" style="width:auto">
+              Usa il prezzo installatore
+            </label>
+            <p class="hint" style="margin-top:-2px">
+              Acceso, accanto a prezzo e scontato compare il prezzo installatore (nel catalogo, nelle schede,
+              nei prezzi in blocco e nel Magazzino) e va sul sito nel campo del plugin
+              <strong translate="no">TD Prezzo Installatore</strong>: lo vedono e lo pagano gli utenti col ruolo
+              Installatore. Vuoto, il prodotto ha solo il prezzo normale. Serve il plugin attivo sul sito.
+            </p>
+
             <h3 style="margin:18px 0 8px">Cache delle pagine</h3>
             <label style="display:flex;gap:8px;align-items:center;font-weight:500;margin:0 0 6px">
               <input type="checkbox" x-model="modal.data.cache_purge" style="width:auto">
@@ -2992,6 +3029,10 @@
                       <input id="sc-prezzo" type="text" class="mono" inputmode="decimal" x-model="scheda.prezzo" placeholder="129,90"></div>
                     <div class="field"><label for="sc-sconto">Prezzo scontato</label>
                       <input id="sc-sconto" type="text" class="mono" inputmode="decimal" x-model="scheda.scontato" placeholder="facoltativo"></div>
+                    <template x-if="conInstallatore">
+                      <div class="field"><label for="sc-inst">Prezzo installatore</label>
+                        <input id="sc-inst" type="text" class="mono" inputmode="decimal" x-model="scheda.installatore" placeholder="facoltativo"></div>
+                    </template>
                   </div>
                 </template>
                 <template x-if="scheda.tipo === 'variable'">

@@ -208,6 +208,10 @@ class Site(Base):
     cache_purge: Mapped[bool] = mapped_column(Boolean, default=False)
     cache_path: Mapped[str] = mapped_column(String(255), default="/www/server/fastcgi_cache")
 
+    # Prezzo installatore (plugin TD Prezzo Installatore sul sito): acceso, il portale lo fa
+    # scrivere accanto ai prezzi e lo manda nel meta «prezzo_installatore» del prodotto.
+    prezzo_installatore: Mapped[bool] = mapped_column(Boolean, default=False)
+
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
     client: Mapped[Client] = relationship(back_populates="sites")
@@ -264,6 +268,8 @@ class JobItem(Base):
     # Prezzi: si scrivono nel portale prima dell'export, non arrivano dalle fonti.
     regular_price: Mapped[str] = mapped_column(String(24), default="")
     sale_price: Mapped[str] = mapped_column(String(24), default="")
+    # Va sul sito solo se il negozio ha il prezzo installatore acceso; vuoto = prezzo normale.
+    installer_price: Mapped[str] = mapped_column(String(24), default="")
 
     # Quale fonte ha risposto, e cosa manca per poter pubblicare.
     source: Mapped[str] = mapped_column(String(60), default="")

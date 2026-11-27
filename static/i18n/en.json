@@ -2308,5 +2308,16 @@
   "Svuoto…": "Clearing…",
   "Cache svuotata: {0} pagine del sito cancellate.": "Cache cleared: {0} pages of the site deleted.",
   "Il sito ha rifiutato la richiesta al mu-plugin che svuota la cache (HTTP 403): la chiave REST dev'essere di un amministratore o di un gestore del negozio, e nessun firewall o plugin di sicurezza deve bloccare /wp-json/wc-catasync-cache/.": "The site refused the request to the cache-clearing mu-plugin (HTTP 403): the REST key must belong to an administrator or shop manager, and no firewall or security plugin may block /wp-json/wc-catasync-cache/.",
-  "Il percorso della cache dev'essere assoluto, per esempio /www/server/fastcgi_cache.": "The cache path must be absolute, for example /www/server/fastcgi_cache."
+  "Il percorso della cache dev'essere assoluto, per esempio /www/server/fastcgi_cache.": "The cache path must be absolute, for example /www/server/fastcgi_cache.",
+  "Installatore —": "Installer —",
+  "Prezzo installatore": "Installer price",
+  ". Scontato e installatore sono facoltativi; se manca lo scontato ma c'è l'installatore, al suo posto metti un trattino:": ". Sale and installer prices are optional; if there is no sale price but there is an installer price, put a dash in its place:",
+  ". Vanno bene spazi, punto e virgola o colonne incollate da Excel.": ". Spaces, semicolons or columns pasted from Excel all work.",
+  "Installatore": "Installer",
+  "Usa il prezzo installatore": "Use the installer price",
+  "Acceso, accanto a prezzo e scontato compare il prezzo installatore (nel catalogo, nelle schede, nei prezzi in blocco e nel Magazzino) e va sul sito nel campo del plugin": "When on, the installer price appears next to the price and sale price (in the catalogue, in the product sheets, in bulk prices and in the Warehouse) and goes to the site in the field of the plugin",
+  ": lo vedono e lo pagano gli utenti col ruolo Installatore. Vuoto, il prodotto ha solo il prezzo normale. Serve il plugin attivo sul sito.": ": users with the Installer role see and pay it. Left empty, the product only has the normal price. The plugin must be active on the site.",
+  "{0} € installatore": "{0} € installer",
+  "Installatore: {0}": "Installer: {0}",
+  "Prezzo installatore non valido: scrivi un numero, per esempio 89,90.": "Invalid installer price: enter a number, for example 89.90."
 }

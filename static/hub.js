@@ -109,7 +109,7 @@ function hub(isAdmin) {
       nelCestino: 0, giorni: 30, busy: false, errore: ''
     },
     magCategorie: [],
-    magModifica: { id: null, categoria: 0, altre: [], prezzo: '', scontato: '', busy: false },
+    magModifica: { id: null, categoria: 0, altre: [], prezzo: '', scontato: '', installatore: '', busy: false },
     magTimer: null,
     // Scheda completa di un prodotto del sito (Magazzino → Modifica).
     scheda: null, schedaOrig: '', schedaBusy: false, schedaFotoBusy: false,
@@ -454,6 +454,14 @@ function hub(isAdmin) {
     get currentSite() {
       return this.sites.find(s => s.id === this.form.site_id) || null;
     },
+    // Il negozio usa il plugin TD Prezzo Installatore: il campo compare accanto ai prezzi.
+    get conInstallatore() {
+      return !!(this.currentSite && this.currentSite.prezzo_installatore);
+    },
+    // Lo Storico ha i carichi di tutti i negozi: lì conta il negozio del carico.
+    sitoInstallatore(siteId) {
+      return !!(this.sites.find(s => s.id === siteId) || {}).prezzo_installatore;
+    },
 
     // ----------------------------------------------------------- lingue
     // Testi composti in JavaScript: si traduce il modello con i segnaposto
@@ -735,10 +743,11 @@ function hub(isAdmin) {
     modificaMag(p) {
       const ids = (p.categorie || []).map(c => c.id);
       this.magModifica = { id: p.id, categoria: ids[0] || 0, altre: ids.slice(1), busy: false,
-                           prezzo: this.prezzoPerCampo(p.prezzo_pieno), scontato: this.prezzoPerCampo(p.scontato) };
+                           prezzo: this.prezzoPerCampo(p.prezzo_pieno), scontato: this.prezzoPerCampo(p.scontato),
+                           installatore: this.prezzoPerCampo(p.installatore) };
     },
     annullaModMag() {
-      this.magModifica = { id: null, categoria: 0, altre: [], prezzo: '', scontato: '', busy: false };
+      this.magModifica = { id: null, categoria: 0, altre: [], prezzo: '', scontato: '', installatore: '', busy: false };
     },
     // La categoria scelta prende il posto della prima; le altre restano.
     async salvaModMag(p) {
@@ -751,6 +760,7 @@ function hub(isAdmin) {
       if (p.tipo !== 'variable') {
         if (m.prezzo.trim() !== this.prezzoPerCampo(p.prezzo_pieno)) corpo.prezzo = m.prezzo.trim();
         if (m.scontato.trim() !== this.prezzoPerCampo(p.scontato)) corpo.scontato = m.scontato.trim();
+        if (this.conInstallatore && m.installatore.trim() !== this.prezzoPerCampo(p.installatore)) corpo.installatore = m.installatore.trim();
       }
       if (!Object.keys(corpo).length) { this.annullaModMag(); return; }
       m.busy = true;
@@ -776,6 +786,7 @@ function hub(isAdmin) {
         const s = await this.api('/api/sites/' + this.form.site_id + '/magazzino/' + p.id + '/scheda');
         s.prezzo = this.prezzoPerCampo(s.prezzo);
         s.scontato = this.prezzoPerCampo(s.scontato);
+        s.installatore = this.prezzoPerCampo(s.installatore);
         if (s.quantita === null || s.quantita === undefined) s.quantita = 0;
         this.schedaSpeciale = { descrizione: this.contieneSpeciale(s.descrizione), descrizione_breve: this.contieneSpeciale(s.descrizione_breve) };
         // Le descrizioni si mettono nella forma che produce l'editor già all'apertura: così
@@ -895,6 +906,7 @@ function hub(isAdmin) {
       if (s.tipo !== 'variable') {
         if (!uguale(s.prezzo, o.prezzo)) body.prezzo = s.prezzo;
         if (!uguale(s.scontato, o.scontato)) body.scontato = s.scontato;
+        if (this.conInstallatore && !uguale(s.installatore, o.installatore)) body.installatore = s.installatore;
       }
       if (s.gestisci_scorte && !uguale(s.quantita, o.quantita)) body.quantita = Math.max(0, parseInt(s.quantita, 10) || 0);
       if (!uguale(s.categorie, o.categorie)) body.categorie = s.categorie;
@@ -1276,7 +1288,8 @@ function hub(isAdmin) {
           await this.api('/api/sites/' + this.form.site_id + '/catalogo/bulk', {
             method: 'POST',
             body: JSON.stringify({ item_ids: [r.item_id], category_id: r.category_id || null,
-                                   regular_price: r.regular_price || '', sale_price: r.sale_price || '' })
+                                   regular_price: r.regular_price || '', sale_price: r.sale_price || '',
+                                   installer_price: r.installer_price || '' })
           });
         } catch (e) { this.fail(e.message); }
         delete this._timerRiga[r.item_id];
@@ -1547,7 +1560,8 @@ function hub(isAdmin) {
       this.review.err = '';
       const d = await this.api('/api/items/' + id + '/preview');
       const pr = d.product || {};
-      this.review.item = { id: d.id, gtin: d.gtin, status: d.status, source: d.source, issues: d.issues || [], can_delete: !!d.can_delete };
+      this.review.item = { id: d.id, gtin: d.gtin, status: d.status, source: d.source, issues: d.issues || [], can_delete: !!d.can_delete,
+                           installatore: !!d.prezzo_installatore };
       this.review.labels = d.field_labels || {};
       this.editCaricaFoto = !!d.carica_foto;
       this.editFotoUrl = '';
@@ -1562,7 +1576,8 @@ function hub(isAdmin) {
         images: (pr.images || []).slice(),
         attributes: (pr.attributes || []).map(a => ({ name: a.name, value: a.value })),
         regular_price: pr.regular_price || '',
-        sale_price: pr.sale_price || ''
+        sale_price: pr.sale_price || '',
+        installer_price: pr.installer_price || ''
       };
       // Il cursore va dove serve: il prezzo è l'unica cosa che devi digitare.
       this.$nextTick(() => { if (this.$refs.prezzo) this.$refs.prezzo.focus(); });
@@ -1647,14 +1662,15 @@ function hub(isAdmin) {
         images: (p.images || []).slice(),
         attributes: (p.attributes || []).map(a => ({ name: a.name, value: a.value })),
         regular_price: p.regular_price || '',
-        sale_price: p.sale_price || ''
+        sale_price: p.sale_price || '',
+        installer_price: p.installer_price || ''
       };
       this.modal = {
         error: null,
         kind: 'edit',
         title: this.t(d.status === 'not_found' ? 'Compila la scheda' : 'Correggi la scheda'),
         data: { id: d.id, gtin: d.gtin, status: d.status, source: d.source,
-                issues: d.issues || [], field_labels: d.field_labels || {} }
+                issues: d.issues || [], field_labels: d.field_labels || {}, installatore: !!d.prezzo_installatore }
       };
     },
 
@@ -2090,7 +2106,7 @@ function hub(isAdmin) {
                     content_lang: '',
                     resync_enabled: false, resync_hour: 3, resync_minute: 0, resync_days: '',
                     resync_scope: 'hub', resync_batch: 200, resync_min_age_days: 25, specs_limit: 6, giorni_cestino: 30,
-                    cache_purge: false, cache_path: '/www/server/fastcgi_cache',
+                    cache_purge: false, cache_path: '/www/server/fastcgi_cache', prezzo_installatore: false,
                     required_fields: ['title', 'description', 'images', 'category', 'regular_price'],
                     resync_policy: { title: 'skip', description: 'overwrite', short_description: 'overwrite',
                                      images: 'fill', attributes: 'overwrite', brand: 'fill',
@@ -2162,6 +2178,7 @@ function hub(isAdmin) {
             giorni_cestino: d.giorni_cestino || 30,
             cache_purge: !!d.cache_purge,
             cache_path: (d.cache_path || '').trim() || '/www/server/fastcgi_cache',
+            prezzo_installatore: !!d.prezzo_installatore,
             content_lang: d.content_lang || '',
             resync_enabled: !!d.resync_enabled,
             resync_hour: d.resync_hour ?? 3,

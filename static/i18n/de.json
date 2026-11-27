@@ -2308,5 +2308,16 @@
   "Svuoto…": "Wird geleert…",
   "Cache svuotata: {0} pagine del sito cancellate.": "Cache geleert: {0} Seiten der Website gelöscht.",
   "Il sito ha rifiutato la richiesta al mu-plugin che svuota la cache (HTTP 403): la chiave REST dev'essere di un amministratore o di un gestore del negozio, e nessun firewall o plugin di sicurezza deve bloccare /wp-json/wc-catasync-cache/.": "Die Website hat die Anfrage an das mu-Plugin zum Leeren des Caches abgelehnt (HTTP 403): Der REST-Schlüssel muss einem Administrator oder Shop-Manager gehören, und keine Firewall und kein Sicherheits-Plugin darf /wp-json/wc-catasync-cache/ blockieren.",
-  "Il percorso della cache dev'essere assoluto, per esempio /www/server/fastcgi_cache.": "Der Cache-Pfad muss absolut sein, zum Beispiel /www/server/fastcgi_cache."
+  "Il percorso della cache dev'essere assoluto, per esempio /www/server/fastcgi_cache.": "Der Cache-Pfad muss absolut sein, zum Beispiel /www/server/fastcgi_cache.",
+  "Installatore —": "Installateur —",
+  "Prezzo installatore": "Installateurpreis",
+  ". Scontato e installatore sono facoltativi; se manca lo scontato ma c'è l'installatore, al suo posto metti un trattino:": ". Angebots- und Installateurpreis sind optional; fehlt der Angebotspreis, aber es gibt einen Installateurpreis, setze an seine Stelle einen Bindestrich:",
+  ". Vanno bene spazi, punto e virgola o colonne incollate da Excel.": ". Leerzeichen, Semikolons oder aus Excel eingefügte Spalten funktionieren.",
+  "Installatore": "Installateur",
+  "Usa il prezzo installatore": "Installateurpreis verwenden",
+  "Acceso, accanto a prezzo e scontato compare il prezzo installatore (nel catalogo, nelle schede, nei prezzi in blocco e nel Magazzino) e va sul sito nel campo del plugin": "Wenn aktiviert, erscheint der Installateurpreis neben Preis und Angebotspreis (im Katalog, in den Produktblättern, bei den Sammelpreisen und im Lager) und geht auf die Website in das Feld des Plugins",
+  ": lo vedono e lo pagano gli utenti col ruolo Installatore. Vuoto, il prodotto ha solo il prezzo normale. Serve il plugin attivo sul sito.": ": Benutzer mit der Rolle Installateur sehen und zahlen ihn. Leer hat das Produkt nur den normalen Preis. Das Plugin muss auf der Website aktiv sein.",
+  "{0} € installatore": "{0} € Installateur",
+  "Installatore: {0}": "Installateur: {0}",
+  "Prezzo installatore non valido: scrivi un numero, per esempio 89,90.": "Ungültiger Installateurpreis: gib eine Zahl ein, zum Beispiel 89,90."
 }
