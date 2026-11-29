@@ -541,6 +541,7 @@ tests/           test automatici (python -m unittest discover -s tests; node --t
 | Magazzino: nel cestino, ripristino | `DELETE /products/{id}` senza `force`; `PUT /products/{id}` con `status` e `slug` di prima |
 | Magazzino: per sempre, svuota | `DELETE /products/{id}?force=true`; `POST /products/batch` (`delete`, a lotti da cento) |
 | Ordine delle categorie | `POST /products/categories/batch` (`menu_order`, a lotti da cento) |
+| Duplicare un prodotto (Magazzino) | `POST /products/{id}/duplicate`, poi `PUT /products/{id}` della copia per svuotarne i meta `_tdic_*` |
 | Svuotare la cache FastCGI (mu-plugin, facoltativo) | `POST /wp-json/wc-catasync-cache/v1/svuota` con `percorso`: risponde con i file letti e quelli cancellati |
 
 Autenticazione Basic su HTTPS. Se il server mangia l'intestazione `Authorization` — capita
@@ -702,6 +703,13 @@ WooCommerce: niente copie nel portale che possano restare indietro.
   sotto il pieno, come in Prodotti. I prodotti con varianti hanno i prezzi sulle varianti, che si
   cambiano dal sito. Le righe del portale collegate a quel prodotto si allineano: una nuova
   pubblicazione non rimette il prezzo vecchio.
+- **Duplica** fa una copia del prodotto sul sito, la stessa del «Duplica» di WordPress perché la fa
+  WooCommerce (REST `POST /products/{id}/duplicate`): in **bozza**, con «(Copia)» nel nome, EAN vuoto,
+  SKU reso unico (`ABC` → `ABC-1`), foto, testi, categorie, prezzi, specifiche e varianti copiati.
+  Subito dopo si apre la scheda della copia per sistemarla (nome, EAN, prezzi) e pubblicarla
+  scegliendo lo stato. Sulla copia il portale svuota i suoi campi di servizio `_tdic_*` (con l'EAN
+  dell'originale), così il giro notturno non la scambia per l'originale. Serve un WooCommerce del
+  2024 o più recente; con uno più vecchio il portale lo dice e non copia niente.
 - **Elimina** chiede conferma e sposta il prodotto nel **cestino del sito**, lo stesso di
   WordPress (*Prodotti → Cestino*): sparisce subito dal negozio. Il portale si segna com'era
   (pubblicato, bozza…) per rimetterlo uguale.

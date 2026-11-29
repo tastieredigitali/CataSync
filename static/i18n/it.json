@@ -2319,5 +2319,12 @@
   ": lo vedono e lo pagano gli utenti col ruolo Installatore. Vuoto, il prodotto ha solo il prezzo normale. Serve il plugin attivo sul sito.": ": lo vedono e lo pagano gli utenti col ruolo Installatore. Vuoto, il prodotto ha solo il prezzo normale. Serve il plugin attivo sul sito.",
   "{0} € installatore": "{0} € installatore",
   "Installatore: {0}": "Installatore: {0}",
-  "Prezzo installatore non valido: scrivi un numero, per esempio 89,90.": "Prezzo installatore non valido: scrivi un numero, per esempio 89,90."
+  "Prezzo installatore non valido: scrivi un numero, per esempio 89,90.": "Prezzo installatore non valido: scrivi un numero, per esempio 89,90.",
+  "Duplica": "Duplica",
+  "Copia in bozza sul sito, come «Duplica» di WordPress": "Copia in bozza sul sito, come «Duplica» di WordPress",
+  "Copia di «{0}» creata in bozza: sistemala e pubblicala.": "Copia di «{0}» creata in bozza: sistemala e pubblicala.",
+  "Il sito non sa duplicare dalle REST: aggiorna WooCommerce, la duplicazione c'è dalle versioni del 2024.": "Il sito non sa duplicare dalle REST: aggiorna WooCommerce, la duplicazione c'è dalle versioni del 2024.",
+  "Il sito ha risposto senza il prodotto copiato.": "Il sito ha risposto senza il prodotto copiato.",
+  "Duplicare un prodotto": "Duplicare un prodotto",
+  "Premi Duplica sulla riga: sul sito nasce una copia del prodotto in bozza, con «(Copia)» nel nome, l'EAN vuoto e lo SKU cambiato, e si apre subito la sua scheda. Cambi nome, EAN, prezzi e il resto, scegli lo stato «Pubblicato» e premi Salva sul sito. Finché resta in bozza i clienti non la vedono.": "Premi Duplica sulla riga: sul sito nasce una copia del prodotto in bozza, con «(Copia)» nel nome, l'EAN vuoto e lo SKU cambiato, e si apre subito la sua scheda. Cambi nome, EAN, prezzi e il resto, scegli lo stato «Pubblicato» e premi Salva sul sito. Finché resta in bozza i clienti non la vedono."
 }

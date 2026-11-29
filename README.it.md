@@ -91,6 +91,8 @@ inglese, francese e tedesco.
   bozza, in revisione, privato), marca, SKU ed EAN (controllato), prezzo, prezzo scontato (e prezzo
   installatore, se il negozio lo usa), scorte,
   categorie, foto, descrizione breve, descrizione e specifiche. *Salva sul sito* la scrive subito.
+- **Duplica**: copia del prodotto sul sito come il «Duplica» di WordPress (bozza, «(Copia)», EAN
+  vuoto, SKU reso unico) e la sua scheda si apre subito per sistemarla.
 - **Foto**: le riordini (la prima è la principale), le togli, le aggiungi con l'indirizzo o le
   **carichi dal computer** (JPG, PNG, WebP fino a 8 MB; serve `PUBLIC_URL`, perché il sito scarica
   il file dal portale).

@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.13.0 — 2026-11-29
+
+### Added
+- **Duplica nel Magazzino**: accanto a Modifica, copia il prodotto sul sito come il «Duplica» di
+  WordPress (lo fa WooCommerce con la REST `/products/{id}/duplicate`): bozza, «(Copia)» nel nome,
+  EAN vuoto, SKU reso unico, varianti comprese. La scheda della copia si apre subito per sistemarla e
+  pubblicarla. Sulla copia si svuotano i campi di servizio `_tdic_*`, così il giro notturno non la
+  scambia per l'originale. Con un WooCommerce troppo vecchio il portale lo dice e non copia niente.
+
+### Changed
+- **Prodotti, colonna dei prezzi più larga**: con la tabella automatica i campi si stringevano a
+  45 px e «1290,00» si leggeva «129». Ora ogni campo ha almeno 96 px anche a 1280 px di schermo, la
+  categoria resta leggibile e la tabella non scorre di lato: la colonna dei pulsanti è larga quanto
+  i suoi pulsanti (sempre su una riga) e il nome del prodotto va a capo un po' prima.
+
 ## 2.12.0 — 2026-11-27
 
 ### Added

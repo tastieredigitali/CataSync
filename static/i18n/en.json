@@ -2319,5 +2319,12 @@
   ": lo vedono e lo pagano gli utenti col ruolo Installatore. Vuoto, il prodotto ha solo il prezzo normale. Serve il plugin attivo sul sito.": ": users with the Installer role see and pay it. Left empty, the product only has the normal price. The plugin must be active on the site.",
   "{0} € installatore": "{0} € installer",
   "Installatore: {0}": "Installer: {0}",
-  "Prezzo installatore non valido: scrivi un numero, per esempio 89,90.": "Invalid installer price: enter a number, for example 89.90."
+  "Prezzo installatore non valido: scrivi un numero, per esempio 89,90.": "Invalid installer price: enter a number, for example 89.90.",
+  "Duplica": "Duplicate",
+  "Copia in bozza sul sito, come «Duplica» di WordPress": "Draft copy on the site, like WordPress «Duplicate»",
+  "Copia di «{0}» creata in bozza: sistemala e pubblicala.": "Copy of «{0}» created as a draft: adjust it and publish it.",
+  "Il sito non sa duplicare dalle REST: aggiorna WooCommerce, la duplicazione c'è dalle versioni del 2024.": "The site cannot duplicate through the REST API: update WooCommerce, duplication is available in the 2024 versions and later.",
+  "Il sito ha risposto senza il prodotto copiato.": "The site answered without the copied product.",
+  "Duplicare un prodotto": "Duplicating a product",
+  "Premi Duplica sulla riga: sul sito nasce una copia del prodotto in bozza, con «(Copia)» nel nome, l'EAN vuoto e lo SKU cambiato, e si apre subito la sua scheda. Cambi nome, EAN, prezzi e il resto, scegli lo stato «Pubblicato» e premi Salva sul sito. Finché resta in bozza i clienti non la vedono.": "Press Duplicate on the row: a draft copy of the product is created on the site, with «(Copy)» in the name, an empty EAN and a changed SKU, and its sheet opens right away. Change name, EAN, prices and the rest, choose the «Published» status and press Save to the site. While it stays a draft, customers do not see it."
 }

@@ -2319,5 +2319,12 @@
   ": lo vedono e lo pagano gli utenti col ruolo Installatore. Vuoto, il prodotto ha solo il prezzo normale. Serve il plugin attivo sul sito.": ": Benutzer mit der Rolle Installateur sehen und zahlen ihn. Leer hat das Produkt nur den normalen Preis. Das Plugin muss auf der Website aktiv sein.",
   "{0} € installatore": "{0} € Installateur",
   "Installatore: {0}": "Installateur: {0}",
-  "Prezzo installatore non valido: scrivi un numero, per esempio 89,90.": "Ungültiger Installateurpreis: gib eine Zahl ein, zum Beispiel 89,90."
+  "Prezzo installatore non valido: scrivi un numero, per esempio 89,90.": "Ungültiger Installateurpreis: gib eine Zahl ein, zum Beispiel 89,90.",
+  "Duplica": "Duplizieren",
+  "Copia in bozza sul sito, come «Duplica» di WordPress": "Entwurfskopie auf der Website, wie «Duplizieren» in WordPress",
+  "Copia di «{0}» creata in bozza: sistemala e pubblicala.": "Kopie von «{0}» als Entwurf erstellt: anpassen und veröffentlichen.",
+  "Il sito non sa duplicare dalle REST: aggiorna WooCommerce, la duplicazione c'è dalle versioni del 2024.": "Die Website kann über die REST-API nicht duplizieren: aktualisiere WooCommerce, die Duplizierung gibt es seit den Versionen von 2024.",
+  "Il sito ha risposto senza il prodotto copiato.": "Die Website hat ohne das kopierte Produkt geantwortet.",
+  "Duplicare un prodotto": "Ein Produkt duplizieren",
+  "Premi Duplica sulla riga: sul sito nasce una copia del prodotto in bozza, con «(Copia)» nel nome, l'EAN vuoto e lo SKU cambiato, e si apre subito la sua scheda. Cambi nome, EAN, prezzi e il resto, scegli lo stato «Pubblicato» e premi Salva sul sito. Finché resta in bozza i clienti non la vedono.": "Drücke in der Zeile auf Duplizieren: Auf der Website entsteht eine Entwurfskopie des Produkts mit «(Kopie)» im Namen, leerer EAN und geänderter SKU, und ihr Produktblatt öffnet sich sofort. Ändere Name, EAN, Preise und den Rest, wähle den Status «Veröffentlicht» und drücke Auf der Website speichern. Solange sie ein Entwurf bleibt, sehen die Kunden sie nicht."
 }

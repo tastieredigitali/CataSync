@@ -535,6 +535,24 @@ async def carica_foto(
     return {"src": foto.indirizzo(nome)}
 
 
+@router.post("/{site_id}/magazzino/{product_id}/duplica")
+async def duplica(site_id: int, product_id: int, db: Session = Depends(get_db), user: User = Depends(require_user)):
+    """Una copia del prodotto sul sito, in bozza, da sistemare e pubblicare dalla scheda."""
+    site = _visible_site(db, site_id, user)
+    _scrittura_sul_sito(site)
+    prodotto = await _prodotto(site, product_id)
+    if prodotto.get("status") == "trash":
+        raise HTTPException(status.HTTP_409_CONFLICT, "Il prodotto è nel cestino: prima ripristinalo.")
+    try:
+        nuovo = await wc_rest.duplica_prodotto(site, product_id)
+    except wc_rest.SiteError as exc:
+        raise HTTPException(status.HTTP_502_BAD_GATEWAY, str(exc))
+    copia = await _prodotto(site, nuovo)
+    nome = wc_rest.html.unescape(prodotto.get("name") or "")
+    audit(db, user.email, "magazzino_duplica", f"{site.name} · {nome} (#{product_id}) → #{nuovo}")
+    return {"ok": True, "prodotto": _riga(copia, site.giorni_cestino or 30)}
+
+
 @router.post("/{site_id}/magazzino/{product_id}/ripristina")
 async def ripristina(site_id: int, product_id: int, db: Session = Depends(get_db), user: User = Depends(require_user)):
     """Fuori dal cestino, com'era prima: stato di prima (se l'ha cestinato il portale,

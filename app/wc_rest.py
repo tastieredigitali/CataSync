@@ -961,6 +961,27 @@ async def ripristina_prodotto(site, product_id: int, stato: str, slug: str) -> d
     return _nome_in_chiaro(data)
 
 
+async def duplica_prodotto(site, product_id: int) -> int:
+    """La copia la fa WooCommerce (REST /products/{id}/duplicate, lo stesso «Duplica» di WordPress:
+    bozza, «(Copia)» nel nome, EAN vuoto, SKU reso unico, varianti comprese). Restituisce l'id nuovo."""
+    try:
+        copia, _ = await _request(site, "POST", f"/products/{product_id}/duplicate")
+    except SiteError as exc:
+        if "Endpoint non trovato" in str(exc):
+            raise SiteError("Il sito non sa duplicare dalle REST: aggiorna WooCommerce, la duplicazione c'è dalle versioni del 2024.")
+        raise
+    nuovo = int(copia.get("id") or 0) if isinstance(copia, dict) else 0
+    if not nuovo:
+        raise SiteError("Il sito ha risposto senza il prodotto copiato.")
+    # I campi di servizio del portale (_tdic_gtin con l'EAN, la data di passaggio…) copiati così
+    # farebbero scambiare la copia per l'originale al giro notturno: sulla copia si svuotano.
+    servizio = sorted({str(m.get("key")) for m in copia.get("meta_data") or []
+                       if isinstance(m, dict) and str(m.get("key") or "").startswith("_tdic_")})
+    if servizio:
+        await _request(site, "PUT", f"/products/{nuovo}", json_body={"meta_data": [{"key": k, "value": ""} for k in servizio]})
+    return nuovo
+
+
 async def elimina_prodotti(site, ids: list[int]) -> int:
     """Eliminazione definitiva a lotti da cento (il batch di WooCommerce elimina con force)."""
     eliminati = 0

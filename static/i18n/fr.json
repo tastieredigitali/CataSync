@@ -2319,5 +2319,12 @@
   ": lo vedono e lo pagano gli utenti col ruolo Installatore. Vuoto, il prodotto ha solo il prezzo normale. Serve il plugin attivo sul sito.": " : les utilisateurs avec le rôle Installateur le voient et le paient. Vide, le produit n'a que le prix normal. Le plugin doit être actif sur le site.",
   "{0} € installatore": "{0} € installateur",
   "Installatore: {0}": "Installateur : {0}",
-  "Prezzo installatore non valido: scrivi un numero, per esempio 89,90.": "Prix installateur non valide : saisissez un nombre, par exemple 89,90."
+  "Prezzo installatore non valido: scrivi un numero, per esempio 89,90.": "Prix installateur non valide : saisissez un nombre, par exemple 89,90.",
+  "Duplica": "Dupliquer",
+  "Copia in bozza sul sito, come «Duplica» di WordPress": "Copie en brouillon sur le site, comme «Dupliquer» de WordPress",
+  "Copia di «{0}» creata in bozza: sistemala e pubblicala.": "Copie de «{0}» créée en brouillon : ajustez-la et publiez-la.",
+  "Il sito non sa duplicare dalle REST: aggiorna WooCommerce, la duplicazione c'è dalle versioni del 2024.": "Le site ne sait pas dupliquer via l'API REST : mettez WooCommerce à jour, la duplication existe depuis les versions de 2024.",
+  "Il sito ha risposto senza il prodotto copiato.": "Le site a répondu sans le produit copié.",
+  "Duplicare un prodotto": "Dupliquer un produit",
+  "Premi Duplica sulla riga: sul sito nasce una copia del prodotto in bozza, con «(Copia)» nel nome, l'EAN vuoto e lo SKU cambiato, e si apre subito la sua scheda. Cambi nome, EAN, prezzi e il resto, scegli lo stato «Pubblicato» e premi Salva sul sito. Finché resta in bozza i clienti non la vedono.": "Appuyez sur Dupliquer sur la ligne : une copie du produit est créée en brouillon sur le site, avec «(Copie)» dans le nom, l'EAN vide et le SKU modifié, et sa fiche s'ouvre aussitôt. Changez le nom, l'EAN, les prix et le reste, choisissez le statut «Publié» et appuyez sur Enregistrer sur le site. Tant qu'elle reste en brouillon, les clients ne la voient pas."
 }

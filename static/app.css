@@ -603,7 +603,8 @@ button.x:hover { background: var(--surface-2); border-color: var(--line); color:
 .tab-cat tr.in_corso td { color: var(--muted); }
 /* Azioni: pulsanti AFFIANCATI su una riga, allineati a destra, mai impilati.
    La colonna ha larghezza fissa generosa: con la pagina larga lo spazio c'è. */
-.tab-cat .azioni { white-space: nowrap; min-width: 380px; }
+/* nowrap tiene i pulsanti su una riga; la colonna è larga quanto i pulsanti della riga più piena. */
+.tab-cat .azioni { white-space: nowrap; }
 .tab-cat .azioni > span { display: inline-flex; gap: 6px; align-items: center; justify-content: flex-end; }
 .tab-cat .azioni > * { margin: 0 0 0 6px; vertical-align: middle; }
 .tab-cat .azioni > *:first-child { margin-left: 0; }
@@ -617,13 +618,17 @@ button.x:hover { background: var(--surface-2); border-color: var(--line); color:
 .tab-cat td.col-stato, .tab-cat th.col-stato { text-align: right; padding-right: 24px; }
 .tab-cat td.col-stato .hint { text-align: right; }
 .tab-cat { width: 100%; }
-.tab-cat .col-prodotto, .tab-cat td:nth-child(3) { min-width: 260px; }
+.tab-cat .col-prodotto, .tab-cat td:nth-child(3) { min-width: 210px; }
 .tab-cat select { width: 100%; }
 .price-stack input { width: 100%; }
 /* Prezzi su UNA riga: pieno e scontato affiancati, stessa altezza, leggibili. */
 .price-stack { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .price-stack input.sale { font-size: 13px; opacity: .9; }
 .price-stack input.inst { grid-column: 1 / -1; font-size: 13px; opacity: .9; }
+/* Con table-layout auto la colonna si stringeva al minimo (45px a campo): così «12.345,00» ci sta.
+   Il nome prodotto cede 50px (va a capo) perché a 1280px la tabella non scorra di lato. */
+.tab-cat .price-stack { min-width: 200px; }
+.tab-cat td:nth-child(4) select { min-width: 110px; }
 
 .thumb {
   width: 44px; height: 44px; object-fit: contain; border-radius: 8px;

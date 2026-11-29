@@ -956,6 +956,18 @@ function hub(isAdmin) {
         this.caricaCategorieMag();
       } catch (e) { this.modal.error = e.message; this.mag.busy = false; }
     },
+    // La copia nasce in bozza: si apre subito la sua scheda per sistemarla (nome, EAN, prezzi).
+    async duplicaMag(p) {
+      this.mag.busy = true;
+      try {
+        const r = await this.api('/api/sites/' + this.form.site_id + '/magazzino/' + p.id + '/duplica', { method: 'POST' });
+        this.say(this.tt('Copia di «{0}» creata in bozza: sistemala e pubblicala.', p.nome));
+        this.mag.busy = false;
+        await this.caricaMag();
+        this.caricaCategorieMag();
+        await this.apriSchedaMag(r.prodotto);
+      } catch (e) { this.mag.busy = false; this.fail(e.message); }
+    },
     async ripristinaMag(p) {
       this.mag.busy = true;
       try {
