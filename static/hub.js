@@ -920,7 +920,12 @@ function hub(isAdmin) {
     get schedaCambiata() {
       return this.modal.kind === 'magscheda' && Object.keys(this.diffScheda()).length > 0;
     },
-    async salvaSchedaMag() {
+    // Com'è sul sito adesso (non come l'ho messo nella tendina): decide se offrire «Salva e pubblica».
+    get schedaNonPubblicata() {
+      return !!this.schedaOrig && JSON.parse(this.schedaOrig).stato !== 'publish';
+    },
+    async salvaSchedaMag(pubblica = false) {
+      if (pubblica) this.scheda.stato = 'publish';
       const body = this.diffScheda();
       if (!Object.keys(body).length) { this.modal.kind = null; return; }
       this.schedaBusy = true;
@@ -931,7 +936,8 @@ function hub(isAdmin) {
         });
         const i = this.mag.prodotti.findIndex(x => x.id === this.scheda.id);
         if (i >= 0 && r.prodotto) this.mag.prodotti.splice(i, 1, r.prodotto);
-        this.say(this.tt('«{0}» aggiornato sul sito.', (r.prodotto && r.prodotto.nome) || this.scheda.nome));
+        const nome = (r.prodotto && r.prodotto.nome) || this.scheda.nome;
+        this.say(body.stato === 'publish' ? this.tt('«{0}» è pubblicato sul sito.', nome) : this.tt('«{0}» aggiornato sul sito.', nome));
         this.modal.kind = null;
         if (body.categorie) this.caricaCategorieMag();
       } catch (e) {
@@ -961,12 +967,25 @@ function hub(isAdmin) {
       this.mag.busy = true;
       try {
         const r = await this.api('/api/sites/' + this.form.site_id + '/magazzino/' + p.id + '/duplica', { method: 'POST' });
-        this.say(this.tt('Copia di «{0}» creata in bozza: sistemala e pubblicala.', p.nome));
+        this.say(this.tt('Copia di «{0}» creata in bozza: sistemala e premi «Salva e pubblica».', p.nome));
         this.mag.busy = false;
         await this.caricaMag();
         this.caricaCategorieMag();
         await this.apriSchedaMag(r.prodotto);
       } catch (e) { this.mag.busy = false; this.fail(e.message); }
+    },
+    // Dalla riga, senza aprire la scheda: per le bozze (le copie appena duplicate) e quelle in revisione.
+    async pubblicaMag(p) {
+      this.mag.busy = true;
+      try {
+        const r = await this.api('/api/sites/' + this.form.site_id + '/magazzino/' + p.id + '/scheda', {
+          method: 'PUT', body: JSON.stringify({ stato: 'publish' })
+        });
+        const i = this.mag.prodotti.findIndex(x => x.id === p.id);
+        if (i >= 0 && r.prodotto) this.mag.prodotti.splice(i, 1, r.prodotto);
+        this.say(this.tt('«{0}» è pubblicato sul sito.', (r.prodotto && r.prodotto.nome) || p.nome));
+      } catch (e) { this.fail(e.message); }
+      this.mag.busy = false;
     },
     async ripristinaMag(p) {
       this.mag.busy = true;

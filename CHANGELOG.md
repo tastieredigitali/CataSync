@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.13.1 — 2026-12-14
+
+### Added
+- **Pubblicare la copia duplicata**: nella scheda di un prodotto non pubblicato sul sito (bozza, in
+  revisione, privato) c'è **Salva e pubblica**, che scrive le modifiche e mette il prodotto online in
+  un colpo solo; è quello che si trova davanti subito dopo «Duplica». Le righe del Magazzino in bozza
+  o in revisione hanno anche **Pubblica**, per metterle online senza aprire la scheda.
+
+### Changed
+- Magazzino: la colonna del nome prodotto cede 35 px (va a capo un po' prima), così a 1280 px i
+  quattro pulsanti delle bozze stanno nella tabella senza scorrere di lato.
+
 ## 2.13.0 — 2026-11-29
 
 ### Added

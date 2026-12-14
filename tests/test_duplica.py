@@ -47,6 +47,7 @@ class WooFinto:
             if method == "PUT":
                 for m in json_body.get("meta_data") or []:
                     p["meta_data"] = [x for x in p["meta_data"] if x["key"] != m["key"]] + [dict(m)]
+                p.update({k: v for k, v in json_body.items() if k != "meta_data"})
             return json.loads(json.dumps(p)), {}
         return [], {"X-WP-TotalPages": "0"}
 
@@ -85,6 +86,16 @@ class Duplica(unittest.TestCase):
         orig = {m["key"]: m["value"] for m in self.woo.prodotti[700]["meta_data"]}
         self.assertEqual(orig["_tdic_gtin"], "8001234567897")
         self.assertFalse([c for c in self.woo.chiamate if c[0] == "PUT" and c[1] == "/products/700"])
+
+    def test_la_copia_si_pubblica_dalla_scheda(self):
+        nuovo = self.c.post(f"/api/sites/{self.sid}/magazzino/700/duplica").json()["prodotto"]["id"]
+        r = self.c.put(f"/api/sites/{self.sid}/magazzino/{nuovo}/scheda",
+                       json={"stato": "publish", "ean": "4006381333931"})   # «Salva e pubblica»
+        self.assertEqual(r.status_code, 200, r.text)
+        ultimo_put = next(c[2] for c in reversed(self.woo.chiamate) if c[0] == "PUT")
+        self.assertEqual(ultimo_put, {"status": "publish", "global_unique_id": "4006381333931"})
+        self.assertEqual(self.woo.prodotti[nuovo]["status"], "publish")
+        self.assertEqual(r.json()["prodotto"]["stato"], "publish")
 
     def test_cestino_e_woocommerce_vecchio(self):
         r = self.c.post(f"/api/sites/{self.sid}/magazzino/701/duplica")

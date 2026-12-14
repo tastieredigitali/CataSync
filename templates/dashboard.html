@@ -954,6 +954,10 @@
                         <template x-if="mag.vista==='prodotti' && magModifica.id !== p.id">
                           <span>
                             <button class="ghost sm" @click="apriSchedaMag(p)">Modifica</button>
+                            <template x-if="p.stato === 'draft' || p.stato === 'pending'">
+                              <button class="sm" @click="pubblicaMag(p)" :disabled="mag.busy"
+                                      title="Mette il prodotto online, visibile ai clienti">Pubblica</button>
+                            </template>
                             <button class="ghost sm" @click="duplicaMag(p)" :disabled="mag.busy"
                                     title="Copia in bozza sul sito, come «Duplica» di WordPress">Duplica</button>
                             <button class="danger sm" @click="chiediCestinaMag(p)">Elimina</button>
@@ -1243,7 +1247,7 @@
                alt="Esempio: un prodotto mentre se ne cambiano categoria e prezzo">
 
           <h4>Duplicare un prodotto</h4>
-          <p>Premi Duplica sulla riga: sul sito nasce una copia del prodotto in bozza, con «(Copia)» nel nome, l'EAN vuoto e lo SKU cambiato, e si apre subito la sua scheda. Cambi nome, EAN, prezzi e il resto, scegli lo stato «Pubblicato» e premi Salva sul sito. Finché resta in bozza i clienti non la vedono.</p>
+          <p>Premi Duplica sulla riga: sul sito nasce una copia del prodotto in bozza, con «(Copia)» nel nome, l'EAN vuoto e lo SKU cambiato, e si apre subito la sua scheda. Cambi nome, EAN, prezzi e il resto e premi Salva e pubblica: la copia va online. Finché resta in bozza i clienti non la vedono; per pubblicarla più tardi c'è Pubblica sulla sua riga.</p>
 
           <h4>Eliminare un prodotto</h4>
           <p>Premi Elimina e conferma: il prodotto va nel cestino del sito e sparisce subito dal negozio. Non è ancora perso: resta nel cestino per i giorni impostati sul sito (di solito 30), poi WordPress lo elimina da solo.</p>
@@ -3170,7 +3174,11 @@
             </section>
 
             <div class="scheda-piede">
-              <button @click="salvaSchedaMag()" :disabled="schedaBusy" x-text="schedaBusy ? t('Salvo sul sito…') : t('Salva sul sito')"></button>
+              <template x-if="schedaNonPubblicata">
+                <button @click="salvaSchedaMag(true)" :disabled="schedaBusy"
+                        title="Salva le modifiche e mette il prodotto online, visibile ai clienti">Salva e pubblica</button>
+              </template>
+              <button :class="schedaNonPubblicata && 'ghost'" @click="salvaSchedaMag()" :disabled="schedaBusy" x-text="schedaBusy ? t('Salvo sul sito…') : t('Salva sul sito')"></button>
               <button class="ghost" @click="modal.kind = null">Annulla</button>
               <span class="hint" x-show="schedaCambiata" >Ci sono modifiche da salvare.</span>
             </div>

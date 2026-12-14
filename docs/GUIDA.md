@@ -706,10 +706,14 @@ WooCommerce: niente copie nel portale che possano restare indietro.
 - **Duplica** fa una copia del prodotto sul sito, la stessa del «Duplica» di WordPress perché la fa
   WooCommerce (REST `POST /products/{id}/duplicate`): in **bozza**, con «(Copia)» nel nome, EAN vuoto,
   SKU reso unico (`ABC` → `ABC-1`), foto, testi, categorie, prezzi, specifiche e varianti copiati.
-  Subito dopo si apre la scheda della copia per sistemarla (nome, EAN, prezzi) e pubblicarla
-  scegliendo lo stato. Sulla copia il portale svuota i suoi campi di servizio `_tdic_*` (con l'EAN
+  Subito dopo si apre la scheda della copia per sistemarla (nome, EAN, prezzi): **Salva e
+  pubblica** scrive le modifiche e la mette online in un colpo solo, *Salva sul sito* la lascia in
+  bozza. Sulla copia il portale svuota i suoi campi di servizio `_tdic_*` (con l'EAN
   dell'originale), così il giro notturno non la scambia per l'originale. Serve un WooCommerce del
   2024 o più recente; con uno più vecchio il portale lo dice e non copia niente.
+- **Pubblica**: sulle righe in bozza o in revisione (per esempio una copia chiusa senza
+  pubblicarla) mette il prodotto online senza aprire la scheda. Nella scheda di un prodotto non
+  pubblicato c'è **Salva e pubblica** accanto a *Salva sul sito*.
 - **Elimina** chiede conferma e sposta il prodotto nel **cestino del sito**, lo stesso di
   WordPress (*Prodotti → Cestino*): sparisce subito dal negozio. Il portale si segna com'era
   (pubblicato, bozza…) per rimetterlo uguale.

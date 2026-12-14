@@ -89,7 +89,8 @@ in English, Italian, French and German.
   uses it), stock, categories, photos,
   short description, description and specifications. *Save to the site* writes it at once.
 - **Duplicate**: copies the product on the site like WordPress «Duplicate» (draft, «(Copy)», empty
-  EAN, unique SKU) and opens its sheet right away to adjust it.
+  EAN, unique SKU) and opens its sheet right away to adjust it; **Save and publish** puts it online.
+  Drafts also have **Publish** on their row.
 - **Photos**: reorder them (the first is the main one), remove them, add them by address or
   **upload them from the computer** (JPG, PNG, WebP up to 8 MB; needs `PUBLIC_URL`, because the site
   downloads the file from the portal).
